@@ -1,0 +1,14 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="bigcraft"
+version="1.0"
+displayName="Big Craft"
+description="Big crafting table, big armor, reactor, big ender pearl"
+[[dependencies.bigcraft]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20,1.20.2)"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "bigcraft:reactor",
+     "functions": [
+      {
+       "function": "minecraft:copy_nbt",
+       "source": "block_entity",
+       "ops": [
+        {
+         "source": "power",
+         "target": "BlockEntityTag.power",
+         "op": "replace"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
