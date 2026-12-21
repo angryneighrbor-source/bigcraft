@@ -39,22 +39,34 @@ public class BigRecipes {
         return false;
     }
 
-    // Воронки в верхних углах, 1-4 редстоуна, 1-4 TNT, всё остальное железо
+    // Узор 3x3 (воронка, редстоун, воронка / железо, TNT, железо / 3 железа) в любом месте поля.
+    // В остальные клетки можно добавить редстоун и TNT: всего до 4 каждого.
     private static ItemStack reactor(CraftingContainer c) {
-        if (!c.getItem(0).is(Items.HOPPER) || !c.getItem(3).is(Items.HOPPER)) return ItemStack.EMPTY;
-        int red = 0, tnt = 0;
-        for (int i = 0; i < 16; i++) {
-            if (i == 0 || i == 3) continue;
-            ItemStack s = c.getItem(i);
-            if (s.is(Items.REDSTONE)) red++;
-            else if (s.is(Items.TNT)) tnt++;
-            else if (!s.is(Items.IRON_INGOT)) return ItemStack.EMPTY;
+        Item h = Items.HOPPER, r = Items.REDSTONE, i = Items.IRON_INGOT;
+        Item[] core = {h, r, h, i, Items.TNT, i, i, i, i};
+        for (int top = 0; top <= 1; top++) {
+            for (int left = 0; left <= 1; left++) {
+                boolean ok = true;
+                int red = 1, tnt = 1;
+                for (int y = 0; y < 4; y++) {
+                    for (int x = 0; x < 4; x++) {
+                        ItemStack s = c.getItem(x + y * 4);
+                        if (x >= left && x < left + 3 && y >= top && y < top + 3) {
+                            ok &= s.is(core[(x - left) + (y - top) * 3]);
+                        } else if (s.is(r)) red++;
+                        else if (s.is(Items.TNT)) tnt++;
+                        else ok &= s.isEmpty();
+                    }
+                }
+                if (ok && red <= 4 && tnt <= 4) {
+                    ItemStack out = new ItemStack(BigCraft.REACTOR_ITEM.get());
+                    CompoundTag tag = new CompoundTag();
+                    tag.putInt("power", 14 + 2 * (red + tnt));
+                    out.addTagElement("BlockEntityTag", tag);
+                    return out;
+                }
+            }
         }
-        if (red < 1 || red > 4 || tnt < 1 || tnt > 4) return ItemStack.EMPTY;
-        ItemStack out = new ItemStack(BigCraft.REACTOR_ITEM.get());
-        CompoundTag tag = new CompoundTag();
-        tag.putInt("power", 4 + 2 * (red + tnt));
-        out.addTagElement("BlockEntityTag", tag);
-        return out;
+        return ItemStack.EMPTY;
     }
 }

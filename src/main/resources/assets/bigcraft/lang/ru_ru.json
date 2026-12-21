@@ -22,5 +22,9 @@
  "item.bigcraft.big_netherite_helmet": "Большой незеритовый шлем",
  "item.bigcraft.big_netherite_chestplate": "Большой незеритовый нагрудник",
  "item.bigcraft.big_netherite_leggings": "Большие незеритовые поножи",
- "item.bigcraft.big_netherite_boots": "Большие незеритовые ботинки"
+ "item.bigcraft.big_netherite_boots": "Большие незеритовые ботинки",
+ "effect.bigcraft.radiation": "Радиация",
+ "block.bigcraft.radiation": "Зелёная радиация",
+ "entity.bigcraft.limb": "Часть тела",
+ "entity.bigcraft.creature": "Кракозябра"
 }

@@ -31,6 +31,8 @@ public class Client {
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(BigCraft.PEARL_ENTITY.get(), ctx -> new ThrownItemRenderer<>(ctx, 2F, false));
+        e.registerEntityRenderer(BigCraft.LIMB.get(), BodyRenderer::new);
+        e.registerEntityRenderer(BigCraft.CREATURE.get(), BodyRenderer::new);
     }
 
     @SubscribeEvent

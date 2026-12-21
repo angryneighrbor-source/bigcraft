@@ -2,6 +2,8 @@ package bigcraft;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
@@ -19,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class ReactorBE extends BaseContainerBlockEntity {
     public static final int MAX = 10000;
     private ItemStack item = ItemStack.EMPTY;
-    private int heat, cool, type, power = 8; // type: 1 снег, 2 вода
+    private int heat, cool, type, power = 18; // type: 1 снег, 2 вода
 
     private final ContainerData data = new ContainerData() {
         public int get(int i) { return i == 0 ? heat : i == 1 ? cool : type; }
@@ -55,6 +57,30 @@ public class ReactorBE extends BaseContainerBlockEntity {
             be.item = ItemStack.EMPTY;
             level.removeBlock(pos, false);
             level.explode(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, be.power, Level.ExplosionInteraction.TNT);
+            contaminate((ServerLevel) level, pos, be.power);
+        }
+    }
+
+    // Зелёная радиация и синий огонь вокруг воронки взрыва
+    private static void contaminate(ServerLevel level, BlockPos c, int r) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int x = -r; x <= r; x++) {
+            for (int z = -r; z <= r; z++) {
+                float roll = level.random.nextFloat();
+                if (x * x + z * z > r * r || roll > 0.35F) continue;
+                for (int y = 10; y >= -30; y--) {
+                    p.set(c.getX() + x, c.getY() + y, c.getZ() + z);
+                    if (!level.isLoaded(p) || level.isOutsideBuildHeight(p)) break;
+                    if (!level.getBlockState(p).isAir() || !level.getBlockState(p.below()).isSolid()) continue;
+                    if (roll < 0.05F) {
+                        level.setBlock(p.below(), Blocks.SOUL_SOIL.defaultBlockState(), 2);
+                        level.setBlock(p, Blocks.SOUL_FIRE.defaultBlockState(), 2);
+                    } else {
+                        level.setBlock(p, BigCraft.RADIATION_BLOCK.get().defaultBlockState(), 2);
+                    }
+                    break;
+                }
+            }
         }
     }
 

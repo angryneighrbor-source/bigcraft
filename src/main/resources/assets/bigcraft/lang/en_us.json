@@ -22,5 +22,9 @@
  "item.bigcraft.big_netherite_helmet": "Big Netherite Helmet",
  "item.bigcraft.big_netherite_chestplate": "Big Netherite Chestplate",
  "item.bigcraft.big_netherite_leggings": "Big Netherite Leggings",
- "item.bigcraft.big_netherite_boots": "Big Netherite Boots"
+ "item.bigcraft.big_netherite_boots": "Big Netherite Boots",
+ "effect.bigcraft.radiation": "Radiation",
+ "block.bigcraft.radiation": "Green Radiation",
+ "entity.bigcraft.limb": "Limb",
+ "entity.bigcraft.creature": "Creature"
 }

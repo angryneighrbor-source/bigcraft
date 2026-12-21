@@ -9,6 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.*;
@@ -35,6 +36,14 @@ public class BigCraft {
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, "bigcraft");
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "bigcraft");
 
+    public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, "bigcraft");
+    public static final RegistryObject<MobEffect> RADIATION = EFFECTS.register("radiation", RadiationEffect::new);
+    public static final RegistryObject<Block> RADIATION_BLOCK = BLOCKS.register("radiation",
+        () -> new RadiationBlock(BlockBehaviour.Properties.of().instabreak().noCollission().noOcclusion().lightLevel(s -> 10)));
+    public static final RegistryObject<EntityType<Limb>> LIMB = ENTITIES.register("limb",
+        () -> EntityType.Builder.<Limb>of(Limb::new, MobCategory.MISC).sized(0.5F, 0.8F).build("limb"));
+    public static final RegistryObject<EntityType<Creature>> CREATURE = ENTITIES.register("creature",
+        () -> EntityType.Builder.<Creature>of(Creature::new, MobCategory.MONSTER).sized(0.9F, 2.2F).build("creature"));
     public static final RegistryObject<Block> TABLE = BLOCKS.register("big_table",
         () -> new BigTableBlock(BlockBehaviour.Properties.of().strength(2.5F).sound(SoundType.WOOD).noOcclusion()));
     public static final RegistryObject<Block> REACTOR = BLOCKS.register("reactor",
@@ -45,7 +54,7 @@ public class BigCraft {
         @Override
         public void appendHoverText(ItemStack stack, Level level, List<Component> tip, TooltipFlag flag) {
             CompoundTag tag = stack.getTagElement("BlockEntityTag");
-            tip.add(Component.literal("Сила взрыва: " + (tag == null ? 8 : tag.getInt("power"))));
+            tip.add(Component.literal("Сила взрыва: " + (tag == null ? 18 : tag.getInt("power"))));
         }
     });
     public static final RegistryObject<Item> PEARL = ITEMS.register("big_pearl", () -> new BigPearlItem(new Item.Properties().stacksTo(16)));
@@ -88,6 +97,7 @@ public class BigCraft {
         MENUS.register(bus);
         ENTITIES.register(bus);
         TABS.register(bus);
+        EFFECTS.register(bus);
         MinecraftForge.EVENT_BUS.addListener(BigCraft::onHurt);
     }
 
