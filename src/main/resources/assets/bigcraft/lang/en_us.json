@@ -26,5 +26,7 @@
  "effect.bigcraft.radiation": "Radiation",
  "block.bigcraft.radiation": "Green Radiation",
  "entity.bigcraft.limb": "Limb",
- "entity.bigcraft.creature": "Creature"
+ "entity.bigcraft.creature": "Creature",
+ "item.bigcraft.plastic": "Plastic",
+ "item.bigcraft.hazmat": "Hazmat Suit"
 }

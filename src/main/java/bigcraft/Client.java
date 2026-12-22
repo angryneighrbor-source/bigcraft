@@ -37,6 +37,7 @@ public class Client {
 
     @SubscribeEvent
     public static void colors(RegisterColorHandlersEvent.Item e) {
+        e.register((stack, layer) -> layer > 0 ? -1 : 0xFFE000, BigCraft.SUIT.get());
         BigCraft.ARMOR.values().forEach(r -> {
             if (r.get() instanceof DyeableLeatherItem d) {
                 e.register((stack, layer) -> layer > 0 ? -1 : d.getColor(stack), r.get());

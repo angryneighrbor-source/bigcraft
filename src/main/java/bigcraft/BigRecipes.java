@@ -18,7 +18,53 @@ public class BigRecipes {
             if (shape(c, mats[i], "####", "#..#", "#..#", "#..#")) return armor(n + "leggings");
             if (shape(c, mats[i], "#..#", "#..#")) return armor(n + "boots");
         }
+        if (shape(c, BigCraft.PLASTIC.get(), "####", "####", "####", "#..#")) return new ItemStack(BigCraft.SUIT.get());
         return reactor(c);
+    }
+
+    public static final int COUNT = 8;
+
+    // Что показывает книга рецептов
+    public static ItemStack result(int n) {
+        return switch (n) {
+            case 0 -> new ItemStack(BigCraft.TABLE_ITEM.get());
+            case 1 -> new ItemStack(BigCraft.REACTOR_ITEM.get());
+            case 2 -> new ItemStack(BigCraft.PEARL.get());
+            case 3 -> armor("big_diamond_helmet");
+            case 4 -> armor("big_diamond_chestplate");
+            case 5 -> armor("big_diamond_leggings");
+            case 6 -> armor("big_diamond_boots");
+            default -> new ItemStack(BigCraft.SUIT.get());
+        };
+    }
+
+    // 16 клеток: что куда класть
+    public static Item[] grid(int n, Item material) {
+        String s = switch (n) {
+            case 0 -> "www.www.www.....";
+            case 1 -> "hrh.iti.iii.....";
+            case 2 -> ".ee.eeeeeeee.ee.";
+            case 3 -> "mmmmm..m........";
+            case 4 -> "m..mmmmmmmmmmmmm";
+            case 5 -> "mmmmm..mm..mm..m";
+            case 6 -> "m..mm..m........";
+            default -> "ppppppppppppp..p";
+        };
+        Item[] g = new Item[16];
+        for (int i = 0; i < 16; i++) {
+            g[i] = switch (s.charAt(i)) {
+                case 'w' -> Items.OAK_PLANKS;
+                case 'h' -> Items.HOPPER;
+                case 'r' -> Items.REDSTONE;
+                case 't' -> Items.TNT;
+                case 'i' -> Items.IRON_INGOT;
+                case 'e' -> Items.ENDER_PEARL;
+                case 'm' -> material;
+                case 'p' -> BigCraft.PLASTIC.get();
+                default -> null;
+            };
+        }
+        return g;
     }
 
     private static ItemStack armor(String id) { return new ItemStack(BigCraft.ARMOR.get(id).get()); }

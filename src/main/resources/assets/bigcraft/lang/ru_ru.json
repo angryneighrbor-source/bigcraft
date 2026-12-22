@@ -26,5 +26,7 @@
  "effect.bigcraft.radiation": "Радиация",
  "block.bigcraft.radiation": "Зелёная радиация",
  "entity.bigcraft.limb": "Часть тела",
- "entity.bigcraft.creature": "Кракозябра"
+ "entity.bigcraft.creature": "Кракозябра",
+ "item.bigcraft.plastic": "Пластик",
+ "item.bigcraft.hazmat": "Костюм радзащиты"
 }

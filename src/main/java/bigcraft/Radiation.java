@@ -7,6 +7,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -27,6 +28,7 @@ public class Radiation {
 
     public static void infect(Player p) {
         if (p.isCreative() || p.isSpectator() || !p.isAlive()) return;
+        if (p.getItemBySlot(EquipmentSlot.CHEST).is(BigCraft.SUIT.get())) return; // костюм защищает
         if (p.getPersistentData().getInt("radT") == 0) p.getPersistentData().putInt("radT", 1);
     }
 

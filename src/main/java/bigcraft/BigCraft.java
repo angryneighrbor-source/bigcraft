@@ -67,6 +67,12 @@ public class BigCraft {
         () -> new MenuType<>(BigTableMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final RegistryObject<MenuType<ReactorMenu>> REACTOR_MENU = MENUS.register("reactor",
         () -> new MenuType<>(ReactorMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final RegistryObject<Item> PLASTIC = ITEMS.register("plastic", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SUIT = ITEMS.register("hazmat",
+        () -> new DyeableArmorItem(ArmorMaterials.LEATHER, ArmorItem.Type.CHESTPLATE, new Item.Properties()) {
+            @Override
+            public int getColor(ItemStack s) { return 0xFFE000; }
+        });
     public static final Map<String, RegistryObject<Item>> ARMOR = new LinkedHashMap<>();
 
     static {
