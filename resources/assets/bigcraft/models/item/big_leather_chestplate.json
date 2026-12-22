@@ -1,0 +1,16 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "minecraft:item/leather_chestplate",
+  "layer1": "minecraft:item/leather_chestplate_overlay"
+ },
+ "display": {
+  "gui": {
+   "scale": [
+    1.15,
+    1.15,
+    1.15
+   ]
+  }
+ }
+}
