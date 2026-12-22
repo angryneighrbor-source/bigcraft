@@ -12,8 +12,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
+      - run: unzip -o bigcraft-v6.zip
       - run: gradle build --no-daemon
+        working-directory: bigcraft
       - uses: actions/upload-artifact@v4
         with:
           name: bigcraft-mod
-          path: build/libs/*.jar
+          path: bigcraft/build/libs/*.jar
