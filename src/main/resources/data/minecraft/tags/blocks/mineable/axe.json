@@ -1,5 +1,6 @@
 {
- "values": [
-  "bigcraft:big_table"
- ]
+  "values": [
+    "bigcraft:big_table",
+    "bigcraft:gray_log"
+  ]
 }

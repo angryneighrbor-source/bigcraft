@@ -97,6 +97,7 @@ public class BigCraft {
 
     public BigCraft() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        Gray.init();
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BES.register(bus);

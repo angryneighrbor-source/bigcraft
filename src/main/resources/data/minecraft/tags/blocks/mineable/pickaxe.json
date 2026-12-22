@@ -1,5 +1,6 @@
 {
- "values": [
-  "bigcraft:reactor"
- ]
+  "values": [
+    "bigcraft:reactor",
+    "bigcraft:gray_stone"
+  ]
 }
